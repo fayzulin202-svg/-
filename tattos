@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Джунгли</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+ html, body {
+  width: 100%;
+  height: 100dvh; /* Подстраивается под реальную высоту экрана смартфона */
+  overflow: hidden;
+  background: #071910;
+}
+
+svg {
+  width: 100%;
+  height: 100dvh;
+  display: block;
+}я
+
+    .sway {
+      transform-box: fill-box;
+      transform-origin: bottom center;
+      animation: wind 5s ease-in-out infinite alternate;
+    }
+
+    .sway-slow {
+      transform-box: fill-box;
+      transform-origin: top center;
+      animation: vine 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes wind {
+      from { transform: rotate(-2deg); }
+      to { transform: rotate(2.5deg); }
+    }
+
+    @keyframes vine {
+      from { transform: rotate(-3deg); }
+      to { transform: rotate(3deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://w3.org">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#1b4332"/>
+        <stop offset="55%" stop-color="#40916c"/>
+        <stop offset="100%" stop-color="#b7e4c7"/>
+      </linearGradient>
+
+      <radialGradient id="sunGlow" cx="50%" cy="42%" r="35%">
+        <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.9"/>
+        <stop offset="40%" stop-color="#95d5b2" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#40916c" stop-opacity="0"/>
+      </radialGradient>
+
+      <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#d8f3dc" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#d8f3dc" stop-opacity="0.35"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Небо и солнечное свечение -->
+    <rect width="1440" height="900" fill="url(#sky)"/>
+    <circle cx="720" cy="360" r="110" fill="#fefae0" opacity="0.85"/>
+    <rect width="1440" height="900" fill="url(#sunGlow)"/>
+
+    <!-- Дальние холмы -->
+    <path d="M0 540 Q260 410 540 520 T1080 480 T1440 530 L1440 900 L0 900 Z" fill="#2d6a4f" opacity="0.65"/>
+    <path d="M0 610 Q380 480 760 590 T1440 550 L1440 900 L0 900 Z" fill="#1b4332" opacity="0.85"/>
+
+    <!-- Лёгкий туман -->
+    <rect y="450" width="1440" height="250" fill="url(#mist)"/>
+
+    <!-- Средний план: силуэты деревьев -->
+    <g fill="#143625">
+      <rect x="210" y="340" width="24" height="560"/>
+      <circle cx="222" cy="330" r="95"/>
+      <circle cx="165" cy="365" r="70"/>
+      <circle cx="280" cy="360" r="75"/>
+
+      <rect x="1160" y="310" width="28" height="590"/>
+      <circle cx="1174" cy="300" r="110"/>
+      <circle cx="1105" cy="340" r="80"/>
+      <circle cx="1245" cy="345" r="85"/>
+    </g>
+
+    <!-- Свисающие лианы сверху -->
+    <g stroke="#0b2416" stroke-width="4" fill="none">
+      <path class="sway-slow" d="M140 0 Q165 140 130 280"/>
+      <path class="sway-slow" d="M320 0 Q295 110 330 210"/>
+      <path class="sway-slow" d="M1110 0 Q1140 130 1100 260"/>
+      <path class="sway-slow" d="M1310 0 Q1280 150 1320 310"/>
+    </g>
+
+    <!-- Листья на лианах -->
+    <g fill="#1b4332">
+      <ellipse cx="148" cy="110" rx="14" ry="7" transform="rotate(25 148 110)"/>
+      <ellipse cx="136" cy="180" rx="14" ry="7" transform="rotate(-25 136 180)"/>
+      <ellipse cx="1122" cy="120" rx="15" ry="7" transform="rotate(-20 1122 120)"/>
+      <ellipse cx="1302" cy="170" rx="15" ry="7" transform="rotate(20 1302 170)"/>
+    </g>
+
+    <!-- Пальма слева -->
+    <g class="sway">
+      <path d="M80 900 Q120 620 175 430" stroke="#081c11" stroke-width="26" fill="none" stroke-linecap="round"/>
+      <g fill="#0b2919">
+        <path d="M175 430 Q90 360 15 415 Q95 405 175 430 Z"/>
+        <path d="M175 430 Q115 320 45 335 Q115 360 175 430 Z"/>
+        <path d="M175 430 Q180 305 135 280 Q165 345 175 430 Z"/>
+        <path d="M175 430 Q245 320 315 340 Q245 365 175 430 Z"/>
+        <path d="M175 430 Q265 375 335 435 Q255 415 175 430 Z"/>
+      </g>
+    </g>
+
+    <!-- Пальма справа -->
+    <g class="sway">
+      <path d="M1350 900 Q1300 630 1245 450" stroke="#081c11" stroke-width="28" fill="none" stroke-linecap="round"/>
+      <g fill="#0b2919">
+        <path d="M1245 450 Q1155 385 1080 440 Q1165 425 1245 450 Z"/>
+        <path d="M1245 450 Q1175 340 1105 355 Q1180 380 1245 450 Z"/>
+        <path d="M1245 450 Q1255 325 1295 300 Q1260 365 1245 450 Z"/>
+        <path d="M1245 450 Q1320 345 1390 365 Q1315 385 1245 450 Z"/>
+        <path d="M1245 450 Q1340 395 1415 455 Q1330 435 1245 450 Z"/>
+      </g>
+    </g>
+
+    <!-- Передний план: кусты и папоротники -->
+    <path d="M0 780 Q180 710 380 790 T820 770 T1240 800 T1440 760 L1440 900 L0 900 Z" fill="#081c11"/>
+
+    <!-- Куст папоротника слева снизу -->
+    <g fill="#123724" class="sway">
+      <path d="M120 900 Q70 760 10 720 Q85 750 135 900 Z"/>
+      <path d="M135 900 Q120 730 95 670 Q145 735 150 900 Z"/>
+      <path d="M150 900 Q190 745 245 700 Q185 765 165 900 Z"/>
+    </g>
+
+    <!-- Куст папоротника справа снизу -->
+    <g fill="#123724" class="sway">
+      <path d="M1280 900 Q1220 755 1165 710 Q1235 765 1295 900 Z"/>
+      <path d="M1295 900 Q1305 725 1330 665 Q1325 745 1310 900 Z"/>
+      <path d="M1310 900 Q1365 755 1425 720 Q1360 775 1325 900 Z"/>
+    </g>
+  </svg>
+
+</body>
+</html>
